@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Taller interactivo de evaluación (10 minutos) sobre análisis del discurso y detección de falacias argumentativas en redes sociales — Educación Superior, Universidad del Magdalena.">
+  <title>Taller de Evaluación: Análisis del Discurso y Falacias — UNIMAGDALENA</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --unimag-navy: #032959;
+      --unimag-blue: #004882;
+      --unimag-green: #7cb342;
+      --unimag-lime: #9bc43c;
+      --unimag-ice: #e6f2fa;
+      --bg-page: #f4f8fc;
+      --bg-card: #ffffff;
+      --text-body: #242424;
+      --text-muted: #4b5563;
+      --border-soft: #cfe2f2;
+      --ok-bg: #e8f5e9;
+      --ok-text: #1b5e20;
+      --err-bg: #ffebee;
+      --err-text: #b71c1c;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-card: 0 6px 24px rgba(3, 41, 89, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-body);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Franja institucional superior */
+    .top-bar {
+      background: var(--unimag-navy);
+      color: #ffffff;
+      border-bottom: 4px solid var(--unimag-green);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 12px rgba(3, 41, 89, 0.16);
+    }
+
+    .top-bar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+    }
+
+    .brand-kicker {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--unimag-lime);
+    }
+
+    .brand-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .hud {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .pill.timer.warn {
+      background: #9bc43c;
+      color: var(--unimag-navy);
+      border-color: #9bc43c;
+    }
+
+    .pill.timer.danger {
+      background: #dc2626;
+      color: #ffffff;
+      border-color: #dc2626;
+    }
+
+    /* Contenedor principal */
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 1.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .card-accent {
+      border-left: 5px solid var(--unimag-green);
+    }
+
+    h1 {
+      font-size: clamp(1.4rem, 1.15rem + 1vw, 1.9rem);
+      font-weight: 800;
+      color: var(--unimag-navy);
+      line-height: 1.2;
+      margin-bottom: 0.5rem;
+    }
+
+    h2 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--unimag-navy);
+      margin-bottom: 0.4rem;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.75rem;
+      margin: 1rem 0 1.5rem;
+    }
+
+    .meta-item {
+      background: var(--unimag-ice);
+      border-radius: var(--radius-md);
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--border-soft);
+    }
+
+    .meta-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--unimag-blue);
+    }
+
+    .meta-val {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--unimag-navy);
+      margin-top: 0.15rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--unimag-navy);
+      margin-bottom: 0.35rem;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 0.7rem 0.9rem;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text-body);
+      background: #ffffff;
+      transition: border-color 0.15s;
+    }
+
+    input[type="text"]:focus {
+      outline: none;
+      border-color: var(--unimag-blue);
+      box-shadow: 0 0 0 3px rgba(0, 72, 130, 0.14);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.78rem 1.35rem;
+      border-radius: 999px;
+      border: none;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s, background-color 0.15s, box-shadow 0.15s;
+      text-decoration: none;
+    }
+
+    .btn:active { transform: translateY(1px); }
+
+    .btn-primary {
+      background: var(--unimag-navy);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(3, 41, 89, 0.22);
+    }
+    .btn-primary:hover { background: var(--unimag-blue); }
+
+    .btn-green {
+      background: var(--unimag-green);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(124, 179, 66, 0.28);
+    }
+    .btn-green:hover { background: #689f38; }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--unimag-navy);
+      border: 1.5px solid var(--unimag-navy);
+    }
+    .btn-outline:hover { background: var(--unimag-ice); }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Progreso */
+    .progress-wrap {
+      margin-bottom: 1.25rem;
+    }
+
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--unimag-navy);
+      margin-bottom: 0.4rem;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--unimag-ice);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border-soft);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--unimag-blue), var(--unimag-green));
+      transition: width 0.25s ease;
+    }
+
+    /* Pregunta */
+    .block-badge {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      background: var(--unimag-ice);
+      color: var(--unimag-blue);
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.75rem;
+    }
+
+    .quote-box {
+      background: var(--unimag-ice);
+      border-left: 4px solid var(--unimag-blue);
+      padding: 0.9rem 1.1rem;
+      border-radius: 0 10px 10px 0;
+      font-style: italic;
+      color: var(--unimag-navy);
+      margin: 0.75rem 0 1.15rem;
+      font-size: 0.98rem;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin-top: 0.75rem;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 0.9rem 1rem;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-soft);
+      background: #ffffff;
+      color: var(--text-body);
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--unimag-blue);
+      background: #f8fbff;
+    }
+
+    .opt-btn.selected {
+      border-color: var(--unimag-navy);
+      background: var(--unimag-ice);
+    }
+
+    .opt-btn.correct {
+      border-color: var(--ok-text);
+      background: var(--ok-bg);
+      color: var(--ok-text);
+    }
+
+    .opt-btn.wrong {
+      border-color: var(--err-text);
+      background: var(--err-bg);
+      color: var(--err-text);
+    }
+
+    .opt-key {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--unimag-ice);
+      color: var(--unimag-navy);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .feedback-box {
+      margin-top: 1rem;
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .feedback-box.ok {
+      display: block;
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      border: 1px solid #a5d6a7;
+    }
+
+    .feedback-box.err {
+      display: block;
+      background: var(--err-bg);
+      color: var(--err-text);
+      border: 1px solid #ef9a9a;
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 1.35rem;
+    }
+
+    /* Resultados y captura */
+    .score-hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.25rem;
+      background: var(--unimag-navy);
+      color: #ffffff;
+      border-radius: var(--radius-md);
+      margin-bottom: 1.25rem;
+    }
+
+    .score-big {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--unimag-lime);
+      line-height: 1;
+    }
+
+    .canvas-preview-wrap {
+      margin: 1rem 0;
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .canvas-preview-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .share-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    .toast {
+      margin-top: 0.75rem;
+      padding: 0.65rem 0.95rem;
+      border-radius: 8px;
+      background: var(--unimag-ice);
+      color: var(--unimag-navy);
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .toast.show { display: block; }
+
+    .hidden { display: none !important; }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.8rem;
+      color: var(--unimag-navy);
+      border-top: 1px solid var(--border-soft);
+      background: #ffffff;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div class="brand">
+        <span class="brand-kicker">Universidad del Magdalena · Educación Superior</span>
+        <span class="brand-title">Evaluación: Análisis del Discurso y Falacias</span>
+      </div>
+      <div class="hud">
+        <span class="pill" id="hud-progress">0 / 10</span>
+        <span class="pill timer" id="hud-timer">10:00</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- PANTALLA 1: BIENVENIDA -->
+    <section id="screen-start" class="card card-accent">
+      <h1>Taller de Evaluación Final (10 minutos)</h1>
+      <p class="subtitle">
+        Pon a prueba tu criterio frente a la desinformación digital: identifica estrategias de persuasión emocional,
+        detecta falacias argumentativas y aplica criterios de verificación ética.
+      </p>
+
+      <div class="meta-grid">
+        <div class="meta-item">
+          <div class="meta-label">Asignatura</div>
+          <div class="meta-val">Lengua Castellana y Literatura</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Duración</div>
+          <div class="meta-val">10 minutos (10 retos)</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Al finalizar</div>
+          <div class="meta-val">Captura PNG lista para compartir</div>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div>
+          <label for="student-name">Nombre completo del estudiante *</label>
+          <input id="student-name" type="text" placeholder="Ej. Laura Camila Gómez" autocomplete="name">
+        </div>
+        <div>
+          <label for="student-code">Código / Grupo (opcional)</label>
+          <input id="student-code" type="text" placeholder="Ej. 2026114025 · Grupo 01">
+        </div>
+      </div>
+
+      <div class="actions-row">
+        <button id="btn-start" class="btn btn-green">Iniciar taller de 10 minutos</button>
+      </div>
+    </section>
+
+    <!-- PANTALLA 2: TALLER -->
+    <section id="screen-quiz" class="hidden">
+      <div class="progress-wrap">
+        <div class="progress-head">
+          <span id="q-counter">Pregunta 1 de 10</span>
+          <span id="q-score-live">Aciertos: 0</span>
+        </div>
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="card card-accent">
+        <span id="q-block" class="block-badge">Bloque</span>
+        <h2 id="q-prompt">Enunciado</h2>
+        <div id="q-quote" class="quote-box hidden"></div>
+        <div id="q-options" class="options-list"></div>
+        <div id="q-feedback" class="feedback-box"></div>
+
+        <div class="actions-row">
+          <span style="font-size: 0.82rem; color: var(--text-muted);" id="q-hint">Selecciona una opción para verificar.</span>
+          <button id="btn-next" class="btn btn-primary hidden">Siguiente reto</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANTALLA 3: RESULTADOS Y CAPTURA COMPARTIBLE -->
+    <section id="screen-results" class="hidden">
+      <div class="card">
+        <div class="score-hero">
+          <div>
+            <div style="font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.85;">
+              Taller completado
+            </div>
+            <h1 style="color: #ffffff; margin: 0.2rem 0 0;" id="res-student">Estudiante</h1>
+            <div style="font-size: 0.9rem; opacity: 0.9;" id="res-meta"></div>
+          </div>
+          <div style="text-align: right;">
+            <div class="score-big" id="res-score">0 / 10</div>
+            <div style="font-size: 0.9rem; font-weight: 700;" id="res-pct">0%</div>
+          </div>
+        </div>
+
+        <h2>Captura oficial de tus resultados</h2>
+        <p class="subtitle" style="margin-bottom: 0.75rem;">
+          Comparte esta captura de resultados en el aula virtual, WhatsApp o el canal indicado por tu docente.
+        </p>
+
+        <div class="canvas-preview-wrap">
+          <img id="result-image-preview" alt="Captura de resultados del taller">
+        </div>
+
+        <div class="share-actions">
+          <button id="btn-share-capture" class="btn btn-green">Compartir captura de resultados</button>
+          <button id="btn-download-capture" class="btn btn-primary">Descargar captura (PNG)</button>
+          <button id="btn-copy-text" class="btn btn-outline">Copiar resumen en texto</button>
+          <button id="btn-restart" class="btn btn-outline">Reiniciar taller</button>
+        </div>
+
+        <div id="share-toast" class="toast"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Licenciatura en Literatura y Lengua Castellana · Universidad del Magdalena · Docente: Sergio Andrés Moreno Santiago
+  </footer>
+
+  <canvas id="capture-canvas" width="1200" height="720" class="hidden"></canvas>
+
+  <script>
+    const QUESTIONS = [
+      {
+        block: 'Bloque 1 · Razón vs. Emoción',
+        prompt: '¿Qué recurso discursivo predomina en la siguiente publicación viral?',
+        quote: '“¡Indignante! Si no compartes esto ahora mismo, eres cómplice del deterioro de nuestra ciudad. ¡Despierten!”',
+        options: [
+          'Argumentación racional basada en Logos (evidencia verificable)',
+          'Persuasión emocional basada en Pathos (indignación y urgencia)',
+          'Credibilidad técnica basada en Ethos (fuente experta)'
+        ],
+        answer: 1,
+        explanation: 'Apela a la indignación y la urgencia para provocar difusión impulsiva sin aportar datos ni pruebas (Pathos).'
+      },
+      {
+        block: 'Bloque 1 · Razón vs. Emoción',
+        prompt: '¿Cuál de estos mensajes refleja una postura sustentada en Ethos y Logos?',
+        quote: null,
+        options: [
+          '“Todos saben que esa medida es un desastre total, no hace falta leer ningún informe.”',
+          '“Según el informe anual del observatorio independiente (2025), la tasa disminuyó un 14 % tras la reforma.”',
+          '“Me da miedo pensar en lo que pasará si aprueban esa norma mañana.”'
+        ],
+        answer: 1,
+        explanation: 'Cita una fuente institucional identificable (Ethos) y un dato cuantificable verificable (Logos).'
+      },
+      {
+        block: 'Bloque 1 · Razón vs. Emoción',
+        prompt: '¿Qué efecto produce el sesgo de confirmación al leer noticias en redes sociales?',
+        quote: null,
+        options: [
+          'Aumenta el contraste sistemático con fuentes contrarias',
+          'Favorece la aceptación acrítica de mensajes que coinciden con nuestras creencias previas',
+          'Elimina por completo las cámaras de eco digitales'
+        ],
+        answer: 1,
+        explanation: 'El sesgo de confirmación nos inclina a validar sin verificación aquello que confirma lo que ya pensamos.'
+      },
+      {
+        block: 'Bloque 2 · Detección de Falacias',
+        prompt: 'Identifica la falacia presente en este comentario de redes sociales:',
+        quote: '“¿Para qué vamos a escuchar su análisis económico si siempre se viste de manera informal y habla muy rápido?”',
+        options: [
+          'Falacia ad hominem',
+          'Falacia del hombre de paja',
+          'Falsa dicotomía'
+        ],
+        answer: 0,
+        explanation: 'Ataca características personales del emisor (vestimenta y forma de hablar) en lugar de refutar sus argumentos.'
+      },
+      {
+        block: 'Bloque 2 · Detección de Falacias',
+        prompt: '¿Qué falacia comete la réplica en el siguiente intercambio?',
+        quote: 'Autor A: “Deberíamos regular la publicidad de bebidas azucaradas en horarios infantiles.” — Autor B: “¡Escuchen eso, quiere prohibir que las familias celebren cumpleaños con dulces!”',
+        options: [
+          'Falacia ad hominem',
+          'Falacia del hombre de paja',
+          'Argumento válido por analogía'
+        ],
+        answer: 1,
+        explanation: 'Distorsiona y exagera la postura original (regular publicidad) para convertirla en un absurdo fácil de atacar.'
+      },
+      {
+        block: 'Bloque 2 · Detección de Falacias',
+        prompt: '¿Cómo se clasifica el siguiente titular?',
+        quote: '“O eliminamos por completo las plataformas digitales o aceptamos la destrucción total de la lectura crítica.”',
+        options: [
+          'Falsa dicotomía',
+          'Falacia ad hominem',
+          'Vigilancia epistémica'
+        ],
+        answer: 0,
+        explanation: 'Reduce una cuestión compleja con múltiples salidas intermedias a solo dos extremos excluyentes.'
+      },
+      {
+        block: 'Bloque 2 · Detección de Falacias',
+        prompt: '¿Cuál de estas respuestas NO incurre en una falacia argumentativa?',
+        quote: null,
+        options: [
+          '“Tu propuesta es inválida porque trabajaste en esa empresa hace diez años.”',
+          '“El estudio citado tiene una muestra de solo 18 personas; necesitamos datos más amplios para generalizar.”',
+          '“Si no apoyas mi postura al 100 %, entonces estás a favor de la desinformación.”'
+        ],
+        answer: 1,
+        explanation: 'Cuestiona metodológicamente la evidencia (tamaño de la muestra) sin atacar a la persona ni distorsionar su tesis.'
+      },
+      {
+        block: 'Bloque 3 · Verificación y Ética',
+        prompt: 'Según la investigación educativa sobre lectura crítica y noticias falsas, ¿qué relación existe entre comprensión lectora y credibilidad de bulos?',
+        quote: null,
+        options: [
+          'A mayor comprensión lectora, menor credibilidad otorgada a noticias falsas',
+          'No existe ninguna relación entre ambas habilidades',
+          'A mayor comprensión lectora, mayor tendencia a compartir titulares sin leerlos'
+        ],
+        answer: 0,
+        explanation: 'Una mayor competencia lectora fortalece la vigilancia epistémica y reduce la aceptación de información falsa.'
+      },
+      {
+        block: 'Bloque 3 · Verificación y Ética',
+        prompt: 'Ante una publicación polémica sin fuente clara, ¿cuál es el primer paso de verificación crítica?',
+        quote: null,
+        options: [
+          'Compartirla de inmediato preguntando si es verdad',
+          'Pausar y rastrear autoría, fecha, fuente original e intención comunicativa',
+          'Responder con un ataque personal al usuario que la publicó'
+        ],
+        answer: 1,
+        explanation: 'Detener la difusión impulsiva y verificar el contexto original evita propagar desinformación.'
+      },
+      {
+        block: 'Bloque 3 · Verificación y Ética',
+        prompt: '¿Qué caracteriza a una contraargumentación ética en entornos digitales?',
+        quote: null,
+        options: [
+          'Refutar la tesis con pruebas verificables reconociendo al otro como interlocutor válido',
+          'Ridiculizar la postura ajena para ganar más interacciones',
+          'Repetir consignas breves hasta silenciar el debate'
+        ],
+        answer: 0,
+        explanation: 'La contraargumentación ética se centra en razones y evidencias, preservando el respeto por el interlocutor.'
+      }
+    ];
+
+    const STORAGE_KEY = 'unimag_taller_falacias_v1';
+    const TOTAL_SECONDS = 10 * 60;
+
+    let state = {
+      started: false,
+      finished: false,
+      name: '',
+      code: '',
+      current: 0,
+      answers: Array(QUESTIONS.length).fill(null),
+      remainingSeconds: TOTAL_SECONDS,
+      finishedAt: null
+    };
+
+    let timerHandle = null;
+    let lastPngBlob = null;
+    let lastPngDataUrl = '';
+
+    const el = (id) => document.getElementById(id);
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object' && Array.isArray(parsed.answers)) {
+          state = { ...state, ...parsed };
+        }
+      } catch (_) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (_) {}
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function getScore() {
+      return state.answers.reduce((acc, ans, i) => acc + (ans === QUESTIONS[i].answer ? 1 : 0), 0);
+    }
+
+    function updateHud() {
+      const answeredCount = state.answers.filter((a) => a !== null).length;
+      el('hud-progress').textContent = `${answeredCount} / ${QUESTIONS.length}`;
+      const timerEl = el('hud-timer');
+      timerEl.textContent = formatTime(state.remainingSeconds);
+      timerEl.classList.remove('warn', 'danger');
+      if (state.remainingSeconds <= 60) timerEl.classList.add('danger');
+      else if (state.remainingSeconds <= 180) timerEl.classList.add('warn');
+    }
+
+    function startTimer() {
+      clearInterval(timerHandle);
+      timerHandle = setInterval(() => {
+        if (!state.started || state.finished) return;
+        state.remainingSeconds = Math.max(0, state.remainingSeconds - 1);
+        updateHud();
+        saveState();
+        if (state.remainingSeconds === 0) {
+          finishQuiz();
+        }
+      }, 1000);
+    }
+
+    function renderQuestion() {
+      const idx = state.current;
+      const q = QUESTIONS[idx];
+      const chosen = state.answers[idx];
+      const score = getScore();
+
+      el('q-counter').textContent = `Pregunta ${idx + 1} de ${QUESTIONS.length}`;
+      el('q-score-live').textContent = `Aciertos: ${score}`;
+      el('progress-fill').style.width = `${((idx + (chosen !== null ? 1 : 0)) / QUESTIONS.length) * 100}%`;
+
+      el('q-block').textContent = q.block;
+      el('q-prompt').textContent = q.prompt;
+
+      const quoteEl = el('q-quote');
+      if (q.quote) {
+        quoteEl.textContent = q.quote;
+        quoteEl.classList.remove('hidden');
+      } else {
+        quoteEl.classList.add('hidden');
+      }
+
+      const optsEl = el('q-options');
+      optsEl.innerHTML = '';
+      const letters = ['A', 'B', 'C'];
+
+      q.options.forEach((optText, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'opt-btn';
+        if (chosen !== null) {
+          btn.disabled = true;
+          if (i === q.answer) btn.classList.add('correct');
+          else if (i === chosen) btn.classList.add('wrong');
+        }
+        btn.innerHTML = `<span class="opt-key">${letters[i]}</span><span>${optText}</span>`;
+        btn.addEventListener('click', () => selectOption(i));
+        optsEl.appendChild(btn);
+      });
+
+      const fb = el('q-feedback');
+      fb.className = 'feedback-box';
+      if (chosen !== null) {
+        const ok = chosen === q.answer;
+        fb.classList.add(ok ? 'ok' : 'err');
+        fb.innerHTML = `<strong>${ok ? '¡Correcto!' : 'Respuesta incorrecta.'}</strong> ${q.explanation}`;
+        el('btn-next').classList.remove('hidden');
+        el('btn-next').textContent = idx === QUESTIONS.length - 1 ? 'Finalizar y generar captura' : 'Siguiente reto';
+        el('q-hint').textContent = 'Retroalimentación registrada.';
+      } else {
+        fb.textContent = '';
+        el('btn-next').classList.add('hidden');
+        el('q-hint').textContent = 'Selecciona una opción para verificar.';
+      }
+    }
+
+    function selectOption(optionIdx) {
+      if (state.answers[state.current] !== null) return;
+      state.answers[state.current] = optionIdx;
+      saveState();
+      updateHud();
+      renderQuestion();
+    }
+
+    function drawResultCard() {
+      const canvas = el('capture-canvas');
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width;
+      const H = canvas.height;
+
+      const score = getScore();
+      const pct = Math.round((score / QUESTIONS.length) * 100);
+      const elapsedSec = TOTAL_SECONDS - state.remainingSeconds;
+      const elapsedStr = formatTime(elapsedSec);
+      const dateStr = state.finishedAt || new Date().toLocaleString('es-CO');
+
+      // Fondo blanco
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, W, H);
+
+      // Encabezado azul profundo UNIMAGDALENA
+      ctx.fillStyle = '#032959';
+      ctx.fillRect(0, 0, W, 170);
+
+      // Franja verde institucional
+      ctx.fillStyle = '#7cb342';
+      ctx.fillRect(0, 170, W, 10);
+
+      // Texto de encabezado
+      ctx.fillStyle = '#9bc43c';
+      ctx.font = 'bold 20px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('UNIVERSIDAD DEL MAGDALENA · EDUCACIÓN SUPERIOR', 56, 56);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 36px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('Resultados: Análisis del Discurso y Falacias', 56, 108);
+
+      ctx.fillStyle = '#e6f2fa';
+      ctx.font = '500 20px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('Licenciatura en Literatura y Lengua Castellana · Taller de 10 minutos', 56, 145);
+
+      // Tarjeta de estudiante
+      ctx.fillStyle = '#e6f2fa';
+      ctx.fillRect(56, 215, 720, 155);
+      ctx.fillStyle = '#7cb342';
+      ctx.fillRect(56, 215, 8, 155);
+
+      ctx.fillStyle = '#004882';
+      ctx.font = 'bold 17px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('ESTUDIANTE', 84, 252);
+
+      ctx.fillStyle = '#032959';
+      ctx.font = '800 30px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(state.name || 'Estudiante', 84, 294);
+
+      ctx.fillStyle = '#242424';
+      ctx.font = '600 19px "Plus Jakarta Sans", sans-serif';
+      const metaLine = state.code ? `Código/Grupo: ${state.code}   ·   Tiempo: ${elapsedStr}` : `Tiempo empleado: ${elapsedStr}`;
+      ctx.fillText(metaLine, 84, 330);
+      ctx.fillStyle = '#4b5563';
+      ctx.font = '500 17px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(`Fecha: ${dateStr}`, 84, 356);
+
+      // Tarjeta de puntaje
+      ctx.fillStyle = '#032959';
+      ctx.fillRect(804, 215, 340, 155);
+
+      ctx.fillStyle = '#9bc43c';
+      ctx.font = 'bold 18px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('PUNTAJE FINAL', 834, 255);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 54px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(`${score} / ${QUESTIONS.length}`, 834, 318);
+
+      ctx.fillStyle = '#e6f2fa';
+      ctx.font = 'bold 24px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(`${pct}% de acierto`, 834, 352);
+
+      // Desglose por bloques
+      const blocks = [
+        { title: '1. Razón vs. Emoción', range: [0, 1, 2] },
+        { title: '2. Detección de Falacias', range: [3, 4, 5, 6] },
+        { title: '3. Verificación y Ética', range: [7, 8, 9] }
+      ];
+
+      let bx = 56;
+      const bw = 344;
+      blocks.forEach((b) => {
+        const okCount = b.range.reduce((acc, idx) => acc + (state.answers[idx] === QUESTIONS[idx].answer ? 1 : 0), 0);
+        ctx.fillStyle = '#f8fbff';
+        ctx.fillRect(bx, 405, bw, 150);
+        ctx.strokeStyle = '#cfe2f2';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(bx, 405, bw, 150);
+
+        ctx.fillStyle = '#004882';
+        ctx.font = 'bold 20px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(b.title, bx + 22, 448);
+
+        ctx.fillStyle = '#032959';
+        ctx.font = '800 38px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(`${okCount} / ${b.range.length}`, bx + 22, 502);
+
+        ctx.fillStyle = '#4b5563';
+        ctx.font = '600 17px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText('ítems correctos', bx + 22, 534);
+
+        bx += bw + 28;
+      });
+
+      // Pie de verificación
+      ctx.fillStyle = '#032959';
+      ctx.fillRect(56, 610, W - 112, 2);
+      ctx.fillStyle = '#032959';
+      ctx.font = '600 18px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('Docente: Sergio Andrés Moreno Santiago  ·  Evaluación interactiva en línea', 56, 650);
+      ctx.fillStyle = '#7cb342';
+      ctx.font = 'bold 18px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('VERIFICADO', W - 170, 650);
+
+      lastPngDataUrl = canvas.toDataURL('image/png');
+      el('result-image-preview').src = lastPngDataUrl;
+
+      canvas.toBlob((blob) => {
+        lastPngBlob = blob;
+      }, 'image/png');
+    }
+
+    function finishQuiz() {
+      state.finished = true;
+      if (!state.finishedAt) {
+        state.finishedAt = new Date().toLocaleString('es-CO');
+      }
+      clearInterval(timerHandle);
+      saveState();
+
+      el('screen-start').classList.add('hidden');
+      el('screen-quiz').classList.add('hidden');
+      el('screen-results').classList.remove('hidden');
+
+      const score = getScore();
+      const pct = Math.round((score / QUESTIONS.length) * 100);
+      el('res-student').textContent = state.name || 'Estudiante';
+      el('res-meta').textContent = `${state.code ? state.code + ' · ' : ''}Tiempo: ${formatTime(TOTAL_SECONDS - state.remainingSeconds)} · ${state.finishedAt}`;
+      el('res-score').textContent = `${score} / ${QUESTIONS.length}`;
+      el('res-pct').textContent = `${pct}% de acierto`;
+
+      updateHud();
+      drawResultCard();
+    }
+
+    function showToast(msg) {
+      const t = el('share-toast');
+      t.textContent = msg;
+      t.classList.add('show');
+    }
+
+    function downloadPng() {
+      if (!lastPngDataUrl) return;
+      const a = document.createElement('a');
+      const safeName = (state.name || 'estudiante').toLowerCase().replace(/[^a-z0-9]+/gi, '-');
+      a.href = lastPngDataUrl;
+      a.download = `resultados-falacias-${safeName}.png`;
+      a.click();
+      showToast('Captura PNG descargada. Ya puedes adjuntarla para compartir tus resultados.');
+    }
+
+    async function shareCapture() {
+      const score = getScore();
+      const summary = `Resultado Taller Análisis del Discurso y Falacias (UNIMAGDALENA) — ${state.name}: ${score}/${QUESTIONS.length} (${Math.round((score / QUESTIONS.length) * 100)}%).`;
+
+      if (lastPngBlob && navigator.canShare) {
+        const file = new File([lastPngBlob], 'resultados-taller-falacias.png', { type: 'image/png' });
+        if (navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({
+              title: 'Resultados — Taller de Análisis del Discurso y Falacias',
+              text: summary,
+              files: [file]
+            });
+            showToast('Captura compartida correctamente.');
+            return;
+          } catch (err) {
+            if (err && err.name === 'AbortError') return;
+          }
+        }
+      }
+
+      if (lastPngBlob && navigator.clipboard && window.ClipboardItem) {
+        try {
+          await navigator.clipboard.write([new ClipboardItem({ 'image/png': lastPngBlob })]);
+          showToast('Captura copiada al portapapeles. Pégala directamente (Ctrl+V) en WhatsApp, Teams o tu aula virtual.');
+          return;
+        } catch (_) {}
+      }
+
+      downloadPng();
+    }
+
+    // Eventos
+    el('btn-start').addEventListener('click', () => {
+      const name = el('student-name').value.trim();
+      if (!name) {
+        el('student-name').focus();
+        el('student-name').style.borderColor = '#dc2626';
+        return;
+      }
+      state.name = name;
+      state.code = el('student-code').value.trim();
+      state.started = true;
+      state.finished = false;
+      saveState();
+
+      el('screen-start').classList.add('hidden');
+      el('screen-quiz').classList.remove('hidden');
+      updateHud();
+      renderQuestion();
+      startTimer();
+    });
+
+    el('btn-next').addEventListener('click', () => {
+      if (state.current < QUESTIONS.length - 1) {
+        state.current += 1;
+        saveState();
+        renderQuestion();
+      } else {
+        finishQuiz();
+      }
+    });
+
+    el('btn-share-capture').addEventListener('click', shareCapture);
+    el('btn-download-capture').addEventListener('click', downloadPng);
+
+    el('btn-copy-text').addEventListener('click', async () => {
+      const score = getScore();
+      const pct = Math.round((score / QUESTIONS.length) * 100);
+      const txt = `UNIMAGDALENA · Taller Análisis del Discurso y Falacias\nEstudiante: ${state.name}${state.code ? ' (' + state.code + ')' : ''}\nPuntaje: ${score}/${QUESTIONS.length} (${pct}%)\nTiempo: ${formatTime(TOTAL_SECONDS - state.remainingSeconds)}\nFecha: ${state.finishedAt}`;
+      try {
+        await navigator.clipboard.writeText(txt);
+        showToast('Resumen copiado al portapapeles.');
+      } catch (_) {
+        showToast(txt);
+      }
+    });
+
+    el('btn-restart').addEventListener('click', () => {
+      localStorage.removeItem(STORAGE_KEY);
+      state = {
+        started: false,
+        finished: false,
+        name: '',
+        code: '',
+        current: 0,
+        answers: Array(QUESTIONS.length).fill(null),
+        remainingSeconds: TOTAL_SECONDS,
+        finishedAt: null
+      };
+      clearInterval(timerHandle);
+      el('student-name').value = '';
+      el('student-code').value = '';
+      el('share-toast').classList.remove('show');
+      el('screen-results').classList.add('hidden');
+      el('screen-quiz').classList.add('hidden');
+      el('screen-start').classList.remove('hidden');
+      updateHud();
+    });
+
+    // Inicialización
+    loadState();
+    updateHud();
+    if (state.finished) {
+      finishQuiz();
+    } else if (state.started) {
+      el('screen-start').classList.add('hidden');
+      el('screen-quiz').classList.remove('hidden');
+      renderQuestion();
+      startTimer();
+    }
+  </script>
+</body>
+</html>
