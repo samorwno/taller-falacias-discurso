@@ -54,9 +54,9 @@
     }
 
     .top-bar-inner {
-      max-width: 920px;
+      max-width: 940px;
       margin: 0 auto;
-      padding: 0.85rem 1.25rem;
+      padding: 0.75rem 1.25rem;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -64,14 +64,26 @@
       gap: 0.75rem;
     }
 
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: auto;
+      flex-shrink: 0;
+    }
+
     .brand {
       display: flex;
       flex-direction: column;
-      gap: 0.1rem;
+      gap: 0.08rem;
     }
 
     .brand-kicker {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
@@ -79,7 +91,7 @@
     }
 
     .brand-title {
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 800;
       color: #ffffff;
     }
@@ -87,26 +99,34 @@
     .hud {
       display: flex;
       align-items: center;
-      gap: 0.65rem;
+      gap: 0.55rem;
+      flex-wrap: wrap;
     }
 
     .pill {
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
-      padding: 0.35rem 0.85rem;
+      gap: 0.35rem;
+      padding: 0.34rem 0.8rem;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.83rem;
       font-weight: 700;
       background: rgba(255, 255, 255, 0.12);
       color: #ffffff;
       border: 1px solid rgba(255, 255, 255, 0.22);
     }
 
+    .pill-btn {
+      cursor: pointer;
+      font-family: inherit;
+      transition: background-color 0.15s;
+    }
+    .pill-btn:hover { background: rgba(255, 255, 255, 0.22); }
+
     .pill.timer.warn {
-      background: #9bc43c;
+      background: var(--unimag-lime);
       color: var(--unimag-navy);
-      border-color: #9bc43c;
+      border-color: var(--unimag-lime);
     }
 
     .pill.timer.danger {
@@ -115,11 +135,10 @@
       border-color: #dc2626;
     }
 
-    /* Contenedor principal */
     main {
       flex: 1;
       width: 100%;
-      max-width: 920px;
+      max-width: 940px;
       margin: 0 auto;
       padding: 1.5rem 1.25rem 3rem;
     }
@@ -138,15 +157,15 @@
     }
 
     h1 {
-      font-size: clamp(1.4rem, 1.15rem + 1vw, 1.9rem);
+      font-size: clamp(1.38rem, 1.15rem + 0.95vw, 1.85rem);
       font-weight: 800;
       color: var(--unimag-navy);
-      line-height: 1.2;
+      line-height: 1.22;
       margin-bottom: 0.5rem;
     }
 
     h2 {
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 800;
       color: var(--unimag-navy);
       margin-bottom: 0.4rem;
@@ -154,15 +173,15 @@
 
     .subtitle {
       color: var(--text-muted);
-      font-size: 0.96rem;
-      margin-bottom: 1.25rem;
+      font-size: 0.95rem;
+      margin-bottom: 1.2rem;
     }
 
     .meta-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
       gap: 0.75rem;
-      margin: 1rem 0 1.5rem;
+      margin: 1rem 0 1.4rem;
     }
 
     .meta-item {
@@ -181,22 +200,45 @@
     }
 
     .meta-val {
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       font-weight: 700;
       color: var(--unimag-navy);
       margin-top: 0.15rem;
+    }
+
+    .section-step {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--unimag-navy);
+      margin: 1.1rem 0 0.65rem;
+    }
+
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--unimag-blue);
+      color: #ffffff;
+      font-size: 0.78rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
     }
 
     .form-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
       gap: 1rem;
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.1rem;
     }
 
     label {
       display: block;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 700;
       color: var(--unimag-navy);
       margin-bottom: 0.35rem;
@@ -220,19 +262,54 @@
       box-shadow: 0 0 0 3px rgba(0, 72, 130, 0.14);
     }
 
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .mode-card {
+      text-align: left;
+      padding: 0.9rem 1rem;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-soft);
+      background: #ffffff;
+      cursor: pointer;
+      font-family: inherit;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+
+    .mode-card.active {
+      border-color: var(--unimag-navy);
+      background: var(--unimag-ice);
+    }
+
+    .mode-title {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--unimag-navy);
+      margin-bottom: 0.2rem;
+    }
+
+    .mode-desc {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 0.5rem;
-      padding: 0.78rem 1.35rem;
+      padding: 0.76rem 1.3rem;
       border-radius: 999px;
       border: none;
       font-family: inherit;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.12s, background-color 0.15s, box-shadow 0.15s;
+      transition: transform 0.12s, background-color 0.15s;
       text-decoration: none;
     }
 
@@ -259,15 +336,8 @@
     }
     .btn-outline:hover { background: var(--unimag-ice); }
 
-    .btn:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-
     /* Progreso */
-    .progress-wrap {
-      margin-bottom: 1.25rem;
-    }
+    .progress-wrap { margin-bottom: 1.2rem; }
 
     .progress-head {
       display: flex;
@@ -301,7 +371,7 @@
       border-radius: 999px;
       background: var(--unimag-ice);
       color: var(--unimag-blue);
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.04em;
@@ -316,7 +386,7 @@
       font-style: italic;
       color: var(--unimag-navy);
       margin: 0.75rem 0 1.15rem;
-      font-size: 0.98rem;
+      font-size: 0.97rem;
     }
 
     .options-list {
@@ -347,11 +417,6 @@
     .opt-btn:hover:not(:disabled) {
       border-color: var(--unimag-blue);
       background: #f8fbff;
-    }
-
-    .opt-btn.selected {
-      border-color: var(--unimag-navy);
-      background: var(--unimag-ice);
     }
 
     .opt-btn.correct {
@@ -411,7 +476,7 @@
       margin-top: 1.35rem;
     }
 
-    /* Resultados y captura */
+    /* Resultados */
     .score-hero {
       display: flex;
       flex-wrap: wrap;
@@ -425,6 +490,17 @@
       margin-bottom: 1.25rem;
     }
 
+    .level-badge {
+      display: inline-block;
+      margin-top: 0.45rem;
+      padding: 0.22rem 0.7rem;
+      border-radius: 999px;
+      background: var(--unimag-green);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
     .score-big {
       font-size: 2.2rem;
       font-weight: 800;
@@ -432,8 +508,43 @@
       line-height: 1;
     }
 
+    .comp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.85rem;
+      margin: 0.85rem 0 1.4rem;
+    }
+
+    .comp-card {
+      background: #f8fbff;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 0.9rem 1rem;
+    }
+
+    .comp-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--unimag-navy);
+      margin-bottom: 0.45rem;
+    }
+
+    .comp-bar {
+      height: 8px;
+      border-radius: 999px;
+      background: var(--unimag-ice);
+      overflow: hidden;
+    }
+
+    .comp-bar-fill {
+      height: 100%;
+      background: var(--unimag-green);
+    }
+
     .canvas-preview-wrap {
-      margin: 1rem 0;
+      margin: 0.85rem 0;
       border: 1.5px solid var(--border-soft);
       border-radius: var(--radius-md);
       overflow: hidden;
@@ -466,6 +577,84 @@
 
     .toast.show { display: block; }
 
+    /* Revisión analítica */
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-top: 0.85rem;
+    }
+
+    .review-item {
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 0.95rem 1.05rem;
+      background: #ffffff;
+    }
+
+    .review-item.ok { border-left: 4px solid var(--ok-text); }
+    .review-item.err { border-left: 4px solid var(--err-text); }
+
+    .review-meta {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--unimag-blue);
+      margin-bottom: 0.25rem;
+    }
+
+    .review-q {
+      font-size: 0.93rem;
+      font-weight: 700;
+      color: var(--unimag-navy);
+      margin-bottom: 0.35rem;
+    }
+
+    .review-ans {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Modal Glosario */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 41, 89, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 100;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      max-width: 680px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 1.5rem;
+      box-shadow: 0 20px 50px rgba(3, 41, 89, 0.3);
+      border-top: 5px solid var(--unimag-green);
+    }
+
+    .glossary-item {
+      padding: 0.7rem 0;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .glossary-item:last-child { border-bottom: none; }
+    .glossary-term {
+      font-weight: 800;
+      color: var(--unimag-navy);
+      font-size: 0.95rem;
+    }
+    .glossary-def {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 0.15rem;
+    }
+
     .hidden { display: none !important; }
 
     footer {
@@ -482,11 +671,15 @@
 
   <header class="top-bar">
     <div class="top-bar-inner">
-      <div class="brand">
-        <span class="brand-kicker">Universidad del Magdalena · Educación Superior</span>
-        <span class="brand-title">Evaluación: Análisis del Discurso y Falacias</span>
+      <div class="brand-wrap">
+        <img src="assets/escudo-unimag-blanco.png" alt="Escudo UNIMAGDALENA" class="brand-logo">
+        <div class="brand">
+          <span class="brand-kicker">Universidad del Magdalena · Educación Superior</span>
+          <span class="brand-title">Evaluación: Análisis del Discurso y Falacias</span>
+        </div>
       </div>
       <div class="hud">
+        <button id="btn-glossary" class="pill pill-btn" type="button">Glosario Crítico</button>
         <span class="pill" id="hud-progress">0 / 10</span>
         <span class="pill timer" id="hud-timer">10:00</span>
       </div>
@@ -508,15 +701,16 @@
           <div class="meta-val">Lengua Castellana y Literatura</div>
         </div>
         <div class="meta-item">
-          <div class="meta-label">Duración</div>
-          <div class="meta-val">10 minutos (10 retos)</div>
+          <div class="meta-label">Estructura</div>
+          <div class="meta-val">3 bloques · 10 retos</div>
         </div>
         <div class="meta-item">
-          <div class="meta-label">Al finalizar</div>
-          <div class="meta-val">Captura PNG lista para compartir</div>
+          <div class="meta-label">Entrega</div>
+          <div class="meta-val">Captura PNG compartible</div>
         </div>
       </div>
 
+      <div class="section-step"><span class="step-num">1</span> Identificación del estudiante</div>
       <div class="form-grid">
         <div>
           <label for="student-name">Nombre completo del estudiante *</label>
@@ -528,8 +722,20 @@
         </div>
       </div>
 
+      <div class="section-step"><span class="step-num">2</span> Modalidad de trabajo</div>
+      <div class="mode-grid">
+        <button type="button" class="mode-card active" data-mode="eval">
+          <div class="mode-title">Modo Evaluación (10 minutos)</div>
+          <div class="mode-desc">Con temporizador de 10 min para cierre de clase. Genera captura oficial al finalizar.</div>
+        </button>
+        <button type="button" class="mode-card" data-mode="practice">
+          <div class="mode-title">Modo Práctica Libre</div>
+          <div class="mode-desc">Sin límite de tiempo y con acceso al glosario crítico durante el recorrido.</div>
+        </button>
+      </div>
+
       <div class="actions-row">
-        <button id="btn-start" class="btn btn-green">Iniciar taller de 10 minutos</button>
+        <button id="btn-start" class="btn btn-green">Iniciar taller</button>
       </div>
     </section>
 
@@ -564,17 +770,21 @@
       <div class="card">
         <div class="score-hero">
           <div>
-            <div style="font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.85;">
-              Taller completado
+            <div style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.85;">
+              Informe de desempeño crítico
             </div>
             <h1 style="color: #ffffff; margin: 0.2rem 0 0;" id="res-student">Estudiante</h1>
-            <div style="font-size: 0.9rem; opacity: 0.9;" id="res-meta"></div>
+            <div style="font-size: 0.88rem; opacity: 0.9;" id="res-meta"></div>
+            <span class="level-badge" id="res-level">Nivel</span>
           </div>
           <div style="text-align: right;">
             <div class="score-big" id="res-score">0 / 10</div>
             <div style="font-size: 0.9rem; font-weight: 700;" id="res-pct">0%</div>
           </div>
         </div>
+
+        <h2>Desempeño por competencia discursiva</h2>
+        <div id="comp-grid" class="comp-grid"></div>
 
         <h2>Captura oficial de tus resultados</h2>
         <p class="subtitle" style="margin-bottom: 0.75rem;">
@@ -594,14 +804,56 @@
 
         <div id="share-toast" class="toast"></div>
       </div>
+
+      <div class="card">
+        <h2>Revisión analítica de tus 10 respuestas</h2>
+        <p class="subtitle" style="margin-bottom: 0.5rem;">
+          Consulta la clave correcta y la explicación pedagógica de cada reto.
+        </p>
+        <div id="review-list" class="review-list"></div>
+      </div>
     </section>
   </main>
+
+  <!-- MODAL GLOSARIO CRÍTICO -->
+  <div id="glossary-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="glossary-title">
+    <div class="modal-box">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+        <h2 id="glossary-title" style="margin: 0;">Glosario Crítico de Discurso y Falacias</h2>
+        <button id="btn-close-glossary" class="btn btn-outline" style="padding: 0.35rem 0.85rem; font-size: 0.82rem;">Cerrar</button>
+      </div>
+      <div class="glossary-item">
+        <div class="glossary-term">Logos y Ethos (Argumentación racional)</div>
+        <div class="glossary-def">Uso de razones lógicas, premisas sólidas y evidencia verificable (Logos), respaldadas por fuentes acreditadas y confiables (Ethos).</div>
+      </div>
+      <div class="glossary-item">
+        <div class="glossary-term">Pathos (Persuasión emocional)</div>
+        <div class="glossary-def">Apelación a emociones intensas (indignación, miedo, urgencia) para provocar reacciones impulsivas y viralidad sin sustento probatorio.</div>
+      </div>
+      <div class="glossary-item">
+        <div class="glossary-term">Falacia ad hominem</div>
+        <div class="glossary-def">Descalificar a la persona, su apariencia, origen o motivos en lugar de refutar sus argumentos.</div>
+      </div>
+      <div class="glossary-item">
+        <div class="glossary-term">Falacia del hombre de paja</div>
+        <div class="glossary-def">Distorsionar, caricaturizar o exagerar la postura del interlocutor para atacarla con facilidad.</div>
+      </div>
+      <div class="glossary-item">
+        <div class="glossary-term">Falsa dicotomía</div>
+        <div class="glossary-def">Reducir un asunto complejo con múltiples matices a solo dos opciones extremas y excluyentes.</div>
+      </div>
+      <div class="glossary-item">
+        <div class="glossary-term">Sesgo de confirmación y Vigilancia epistémica</div>
+        <div class="glossary-def">El sesgo de confirmación inclina a aceptar sin crítica lo que coincide con nuestras creencias; la vigilancia epistémica exige pausar, verificar fuente y contrastar evidencias.</div>
+      </div>
+    </div>
+  </div>
 
   <footer>
     Licenciatura en Literatura y Lengua Castellana · Universidad del Magdalena · Docente: Sergio Andrés Moreno Santiago
   </footer>
 
-  <canvas id="capture-canvas" width="1200" height="720" class="hidden"></canvas>
+  <canvas id="capture-canvas" width="1200" height="740" class="hidden"></canvas>
 
   <script>
     const QUESTIONS = [
@@ -727,23 +979,33 @@
       }
     ];
 
-    const STORAGE_KEY = 'unimag_taller_falacias_v1';
+    const BLOCK_STATS = [
+      { title: '1. Razón vs. Emoción', range: [0, 1, 2] },
+      { title: '2. Detección de Falacias', range: [3, 4, 5, 6] },
+      { title: '3. Verificación y Ética', range: [7, 8, 9] }
+    ];
+
+    const STORAGE_KEY = 'unimag_taller_falacias_v2';
     const TOTAL_SECONDS = 10 * 60;
 
     let state = {
       started: false,
       finished: false,
+      mode: 'eval',
       name: '',
       code: '',
       current: 0,
       answers: Array(QUESTIONS.length).fill(null),
       remainingSeconds: TOTAL_SECONDS,
+      elapsedPracticeSeconds: 0,
       finishedAt: null
     };
 
     let timerHandle = null;
     let lastPngBlob = null;
     let lastPngDataUrl = '';
+    const logoImg = new Image();
+    logoImg.src = 'assets/escudo-unimag-blanco.png';
 
     const el = (id) => document.getElementById(id);
 
@@ -774,25 +1036,46 @@
       return state.answers.reduce((acc, ans, i) => acc + (ans === QUESTIONS[i].answer ? 1 : 0), 0);
     }
 
+    function getPerformanceLevel(pct) {
+      if (pct >= 80) return 'Crítico Avanzado';
+      if (pct >= 60) return 'Competente';
+      return 'En Desarrollo';
+    }
+
     function updateHud() {
       const answeredCount = state.answers.filter((a) => a !== null).length;
       el('hud-progress').textContent = `${answeredCount} / ${QUESTIONS.length}`;
+
       const timerEl = el('hud-timer');
-      timerEl.textContent = formatTime(state.remainingSeconds);
       timerEl.classList.remove('warn', 'danger');
-      if (state.remainingSeconds <= 60) timerEl.classList.add('danger');
-      else if (state.remainingSeconds <= 180) timerEl.classList.add('warn');
+      if (state.mode === 'practice') {
+        timerEl.textContent = 'Práctica';
+      } else {
+        timerEl.textContent = formatTime(state.remainingSeconds);
+        if (state.remainingSeconds <= 60) timerEl.classList.add('danger');
+        else if (state.remainingSeconds <= 180) timerEl.classList.add('warn');
+      }
+
+      const glossaryBtn = el('btn-glossary');
+      if (state.started && !state.finished && state.mode === 'eval') {
+        glossaryBtn.classList.add('hidden');
+      } else {
+        glossaryBtn.classList.remove('hidden');
+      }
     }
 
     function startTimer() {
       clearInterval(timerHandle);
       timerHandle = setInterval(() => {
         if (!state.started || state.finished) return;
-        state.remainingSeconds = Math.max(0, state.remainingSeconds - 1);
-        updateHud();
-        saveState();
-        if (state.remainingSeconds === 0) {
-          finishQuiz();
+        if (state.mode === 'eval') {
+          state.remainingSeconds = Math.max(0, state.remainingSeconds - 1);
+          updateHud();
+          saveState();
+          if (state.remainingSeconds === 0) finishQuiz();
+        } else {
+          state.elapsedPracticeSeconds += 1;
+          saveState();
         }
       }, 1000);
     }
@@ -842,7 +1125,7 @@
         fb.classList.add(ok ? 'ok' : 'err');
         fb.innerHTML = `<strong>${ok ? '¡Correcto!' : 'Respuesta incorrecta.'}</strong> ${q.explanation}`;
         el('btn-next').classList.remove('hidden');
-        el('btn-next').textContent = idx === QUESTIONS.length - 1 ? 'Finalizar y generar captura' : 'Siguiente reto';
+        el('btn-next').textContent = idx === QUESTIONS.length - 1 ? 'Finalizar y ver informe' : 'Siguiente reto';
         el('q-hint').textContent = 'Retroalimentación registrada.';
       } else {
         fb.textContent = '';
@@ -859,6 +1142,13 @@
       renderQuestion();
     }
 
+    function getElapsedLabel() {
+      const sec = state.mode === 'eval'
+        ? (TOTAL_SECONDS - state.remainingSeconds)
+        : state.elapsedPracticeSeconds;
+      return formatTime(sec);
+    }
+
     function drawResultCard() {
       const canvas = el('capture-canvas');
       const ctx = canvas.getContext('2d');
@@ -867,114 +1157,110 @@
 
       const score = getScore();
       const pct = Math.round((score / QUESTIONS.length) * 100);
-      const elapsedSec = TOTAL_SECONDS - state.remainingSeconds;
-      const elapsedStr = formatTime(elapsedSec);
+      const level = getPerformanceLevel(pct);
+      const elapsedStr = getElapsedLabel();
       const dateStr = state.finishedAt || new Date().toLocaleString('es-CO');
 
-      // Fondo blanco
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(0, 0, W, H);
 
-      // Encabezado azul profundo UNIMAGDALENA
+      // Encabezado UNIMAGDALENA
       ctx.fillStyle = '#032959';
-      ctx.fillRect(0, 0, W, 170);
-
-      // Franja verde institucional
+      ctx.fillRect(0, 0, W, 175);
       ctx.fillStyle = '#7cb342';
-      ctx.fillRect(0, 170, W, 10);
+      ctx.fillRect(0, 175, W, 10);
 
-      // Texto de encabezado
+      if (logoImg.complete && logoImg.naturalWidth > 0) {
+        ctx.drawImage(logoImg, W - 155, 28, 108, 104);
+      }
+
       ctx.fillStyle = '#9bc43c';
-      ctx.font = 'bold 20px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText('UNIVERSIDAD DEL MAGDALENA · EDUCACIÓN SUPERIOR', 56, 56);
+      ctx.font = 'bold 19px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('UNIVERSIDAD DEL MAGDALENA · EDUCACIÓN SUPERIOR', 56, 54);
 
       ctx.fillStyle = '#ffffff';
-      ctx.font = '800 36px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText('Resultados: Análisis del Discurso y Falacias', 56, 108);
+      ctx.font = '800 35px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('Resultados: Análisis del Discurso y Falacias', 56, 105);
 
       ctx.fillStyle = '#e6f2fa';
-      ctx.font = '500 20px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText('Licenciatura en Literatura y Lengua Castellana · Taller de 10 minutos', 56, 145);
+      ctx.font = '500 19px "Plus Jakarta Sans", sans-serif';
+      const modeTxt = state.mode === 'eval' ? 'Modo Evaluación (10 min)' : 'Modo Práctica Libre';
+      ctx.fillText(`Licenciatura en Literatura y Lengua Castellana · ${modeTxt}`, 56, 143);
 
-      // Tarjeta de estudiante
+      // Tarjeta estudiante
       ctx.fillStyle = '#e6f2fa';
-      ctx.fillRect(56, 215, 720, 155);
+      ctx.fillRect(56, 220, 720, 160);
       ctx.fillStyle = '#7cb342';
-      ctx.fillRect(56, 215, 8, 155);
+      ctx.fillRect(56, 220, 8, 160);
 
       ctx.fillStyle = '#004882';
-      ctx.font = 'bold 17px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText('ESTUDIANTE', 84, 252);
+      ctx.font = 'bold 16px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('ESTUDIANTE', 84, 255);
 
       ctx.fillStyle = '#032959';
-      ctx.font = '800 30px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText(state.name || 'Estudiante', 84, 294);
+      ctx.font = '800 29px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(state.name || 'Estudiante', 84, 296);
 
       ctx.fillStyle = '#242424';
-      ctx.font = '600 19px "Plus Jakarta Sans", sans-serif';
+      ctx.font = '600 18px "Plus Jakarta Sans", sans-serif';
       const metaLine = state.code ? `Código/Grupo: ${state.code}   ·   Tiempo: ${elapsedStr}` : `Tiempo empleado: ${elapsedStr}`;
-      ctx.fillText(metaLine, 84, 330);
-      ctx.fillStyle = '#4b5563';
-      ctx.font = '500 17px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText(`Fecha: ${dateStr}`, 84, 356);
+      ctx.fillText(metaLine, 84, 332);
 
-      // Tarjeta de puntaje
+      ctx.fillStyle = '#4b5563';
+      ctx.font = '500 16px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(`Fecha: ${dateStr}`, 84, 360);
+
+      // Tarjeta puntaje
       ctx.fillStyle = '#032959';
-      ctx.fillRect(804, 215, 340, 155);
+      ctx.fillRect(804, 220, 340, 160);
 
       ctx.fillStyle = '#9bc43c';
-      ctx.font = 'bold 18px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText('PUNTAJE FINAL', 834, 255);
+      ctx.font = 'bold 17px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(`PUNTAJE · ${level.toUpperCase()}`, 832, 256);
 
       ctx.fillStyle = '#ffffff';
       ctx.font = '800 54px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText(`${score} / ${QUESTIONS.length}`, 834, 318);
+      ctx.fillText(`${score} / ${QUESTIONS.length}`, 832, 320);
 
       ctx.fillStyle = '#e6f2fa';
-      ctx.font = 'bold 24px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText(`${pct}% de acierto`, 834, 352);
+      ctx.font = 'bold 22px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(`${pct}% de acierto`, 832, 355);
 
-      // Desglose por bloques
-      const blocks = [
-        { title: '1. Razón vs. Emoción', range: [0, 1, 2] },
-        { title: '2. Detección de Falacias', range: [3, 4, 5, 6] },
-        { title: '3. Verificación y Ética', range: [7, 8, 9] }
-      ];
-
+      // Bloques
       let bx = 56;
       const bw = 344;
-      blocks.forEach((b) => {
+      BLOCK_STATS.forEach((b) => {
         const okCount = b.range.reduce((acc, idx) => acc + (state.answers[idx] === QUESTIONS[idx].answer ? 1 : 0), 0);
         ctx.fillStyle = '#f8fbff';
-        ctx.fillRect(bx, 405, bw, 150);
+        ctx.fillRect(bx, 415, bw, 155);
         ctx.strokeStyle = '#cfe2f2';
         ctx.lineWidth = 2;
-        ctx.strokeRect(bx, 405, bw, 150);
+        ctx.strokeRect(bx, 415, bw, 155);
 
         ctx.fillStyle = '#004882';
-        ctx.font = 'bold 20px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText(b.title, bx + 22, 448);
+        ctx.font = 'bold 19px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(b.title, bx + 22, 456);
 
         ctx.fillStyle = '#032959';
         ctx.font = '800 38px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText(`${okCount} / ${b.range.length}`, bx + 22, 502);
+        ctx.fillText(`${okCount} / ${b.range.length}`, bx + 22, 510);
 
         ctx.fillStyle = '#4b5563';
-        ctx.font = '600 17px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText('ítems correctos', bx + 22, 534);
+        ctx.font = '600 16px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText('ítems correctos', bx + 22, 542);
 
         bx += bw + 28;
       });
 
-      // Pie de verificación
+      // Pie
       ctx.fillStyle = '#032959';
-      ctx.fillRect(56, 610, W - 112, 2);
+      ctx.fillRect(56, 625, W - 112, 2);
       ctx.fillStyle = '#032959';
       ctx.font = '600 18px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText('Docente: Sergio Andrés Moreno Santiago  ·  Evaluación interactiva en línea', 56, 650);
+      ctx.fillText('Docente: Sergio Andrés Moreno Santiago  ·  samorwno.github.io/taller-falacias-discurso', 56, 668);
       ctx.fillStyle = '#7cb342';
       ctx.font = 'bold 18px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText('VERIFICADO', W - 170, 650);
+      ctx.fillText('VERIFICADO', W - 170, 668);
 
       lastPngDataUrl = canvas.toDataURL('image/png');
       el('result-image-preview').src = lastPngDataUrl;
@@ -982,6 +1268,42 @@
       canvas.toBlob((blob) => {
         lastPngBlob = blob;
       }, 'image/png');
+    }
+
+    function renderCompetenciesAndReview() {
+      const compEl = el('comp-grid');
+      compEl.innerHTML = '';
+      BLOCK_STATS.forEach((b) => {
+        const okCount = b.range.reduce((acc, idx) => acc + (state.answers[idx] === QUESTIONS[idx].answer ? 1 : 0), 0);
+        const pct = Math.round((okCount / b.range.length) * 100);
+        const card = document.createElement('div');
+        card.className = 'comp-card';
+        card.innerHTML = `
+          <div class="comp-head"><span>${b.title}</span><span>${okCount}/${b.range.length} (${pct}%)</span></div>
+          <div class="comp-bar"><div class="comp-bar-fill" style="width:${pct}%"></div></div>
+        `;
+        compEl.appendChild(card);
+      });
+
+      const revEl = el('review-list');
+      revEl.innerHTML = '';
+      QUESTIONS.forEach((q, idx) => {
+        const chosen = state.answers[idx];
+        const ok = chosen === q.answer;
+        const item = document.createElement('div');
+        item.className = `review-item ${ok ? 'ok' : 'err'}`;
+        const userAnsTxt = chosen !== null ? q.options[chosen] : 'Sin responder';
+        item.innerHTML = `
+          <div class="review-meta">Reto ${idx + 1} · ${q.block} · ${ok ? 'Correcto' : 'Por reforzar'}</div>
+          <div class="review-q">${q.prompt}</div>
+          <div class="review-ans">
+            <strong>Tu respuesta:</strong> ${userAnsTxt}<br>
+            ${ok ? '' : `<strong>Respuesta correcta:</strong> ${q.options[q.answer]}<br>`}
+            <strong>Clave pedagógica:</strong> ${q.explanation}
+          </div>
+        `;
+        revEl.appendChild(item);
+      });
     }
 
     function finishQuiz() {
@@ -999,11 +1321,13 @@
       const score = getScore();
       const pct = Math.round((score / QUESTIONS.length) * 100);
       el('res-student').textContent = state.name || 'Estudiante';
-      el('res-meta').textContent = `${state.code ? state.code + ' · ' : ''}Tiempo: ${formatTime(TOTAL_SECONDS - state.remainingSeconds)} · ${state.finishedAt}`;
+      el('res-meta').textContent = `${state.code ? state.code + ' · ' : ''}Tiempo: ${getElapsedLabel()} · ${state.finishedAt}`;
       el('res-score').textContent = `${score} / ${QUESTIONS.length}`;
       el('res-pct').textContent = `${pct}% de acierto`;
+      el('res-level').textContent = `Nivel: ${getPerformanceLevel(pct)}`;
 
       updateHud();
+      renderCompetenciesAndReview();
       drawResultCard();
     }
 
@@ -1055,7 +1379,23 @@
       downloadPng();
     }
 
-    // Eventos
+    // Eventos modalidad
+    document.querySelectorAll('.mode-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        document.querySelectorAll('.mode-card').forEach((c) => c.classList.remove('active'));
+        card.classList.add('active');
+        state.mode = card.dataset.mode;
+        updateHud();
+      });
+    });
+
+    // Modal glosario
+    el('btn-glossary').addEventListener('click', () => el('glossary-modal').classList.remove('hidden'));
+    el('btn-close-glossary').addEventListener('click', () => el('glossary-modal').classList.add('hidden'));
+    el('glossary-modal').addEventListener('click', (e) => {
+      if (e.target === el('glossary-modal')) el('glossary-modal').classList.add('hidden');
+    });
+
     el('btn-start').addEventListener('click', () => {
       const name = el('student-name').value.trim();
       if (!name) {
@@ -1092,7 +1432,7 @@
     el('btn-copy-text').addEventListener('click', async () => {
       const score = getScore();
       const pct = Math.round((score / QUESTIONS.length) * 100);
-      const txt = `UNIMAGDALENA · Taller Análisis del Discurso y Falacias\nEstudiante: ${state.name}${state.code ? ' (' + state.code + ')' : ''}\nPuntaje: ${score}/${QUESTIONS.length} (${pct}%)\nTiempo: ${formatTime(TOTAL_SECONDS - state.remainingSeconds)}\nFecha: ${state.finishedAt}`;
+      const txt = `UNIMAGDALENA · Taller Análisis del Discurso y Falacias\nEstudiante: ${state.name}${state.code ? ' (' + state.code + ')' : ''}\nPuntaje: ${score}/${QUESTIONS.length} (${pct}% · ${getPerformanceLevel(pct)})\nTiempo: ${getElapsedLabel()}\nFecha: ${state.finishedAt}`;
       try {
         await navigator.clipboard.writeText(txt);
         showToast('Resumen copiado al portapapeles.');
@@ -1106,16 +1446,19 @@
       state = {
         started: false,
         finished: false,
+        mode: 'eval',
         name: '',
         code: '',
         current: 0,
         answers: Array(QUESTIONS.length).fill(null),
         remainingSeconds: TOTAL_SECONDS,
+        elapsedPracticeSeconds: 0,
         finishedAt: null
       };
       clearInterval(timerHandle);
       el('student-name').value = '';
       el('student-code').value = '';
+      document.querySelectorAll('.mode-card').forEach((c) => c.classList.toggle('active', c.dataset.mode === 'eval'));
       el('share-toast').classList.remove('show');
       el('screen-results').classList.add('hidden');
       el('screen-quiz').classList.add('hidden');
@@ -1123,7 +1466,10 @@
       updateHud();
     });
 
-    // Inicialización
+    logoImg.onload = () => {
+      if (state.finished) drawResultCard();
+    };
+
     loadState();
     updateHud();
     if (state.finished) {
